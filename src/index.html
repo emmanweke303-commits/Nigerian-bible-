@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian Bible App | Hausa, Yoruba, Igbo</title>
+    <meta name="description" content="Read the Bible in Nigerian languages - Hausa, Yoruba, and Igbo. Access scripture, audio Bible, and more.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container header-content">
+                <div class="logo-container">
+                    <h1 class="app-title">Nigerian Bible</h1>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#" class="active" data-section="bible">Bible</a></li>
+                        <li><a href="#" data-section="plans">Reading Plans</a></li>
+                        <li><a href="#" data-section="search">Search</a></li>
+                        <li><a href="#" data-section="notes">Notes</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="language-switcher">
+                    <button class="language-btn active" data-lang="hausa">Hausa</button>
+                    <button class="language-btn" data-lang="yoruba">Yoruba</button>
+                    <button class="language-btn" data-lang="igbo">Igbo</button>
+                    <button class="language-btn" data-lang="english">English</button>
+                    <button class="night-mode-toggle" id="nightModeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Bible Reader Section -->
+                <section id="bible-section" class="section-content active">
+                    <div class="bible-reader">
+                        <div class="bible-controls">
+                            <div class="bible-selector">
+                                <select id="book-select" aria-label="Select Book">
+                                    <option value="genesis">Genesis</option>
+                                    <option value="exodus">Exodus</option>
+                                    <option value="leviticus">Leviticus</option>
+                                    <!-- More books will be populated by JavaScript -->
+                                </select>
+                                
+                                <select id="chapter-select" aria-label="Select Chapter">
+                                    <option value="1">Chapter 1</option>
+                                    <option value="2">Chapter 2</option>
+                                    <option value="3">Chapter 3</option>
+                                    <!-- More chapters will be populated by JavaScript -->
+                                </select>
+                            </div>
+                            
+                            <div class="bible-actions">
+                                <button class="btn btn-outline" id="prevChapter">
+                                    <i class="fas fa-chevron-left"></i> Previous
+                                </button>
+                                <button class="btn btn-outline" id="nextChapter">
+                                    Next <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bible-content">
+                            <h2 class="chapter-title">Genesis 1</h2>
+                            <div class="chapter-text">
+                                <!-- Bible content will be loaded here by JavaScript -->
+                                <p class="bible-verse"><span class="verse-number">1</span>In the beginning God created the heaven and the earth.</p>
+                                <p class="bible-verse"><span class="verse-number">2</span>And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.</p>
+                                <p class="bible-verse"><span class="verse-number">3</span>And God said, Let there be light: and there was light.</p>
+                                <!-- More verses will be loaded by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="audio-player">
+                            <div class="audio-controls">
+                                <button class="audio-btn" id="playPauseBtn">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <div class="audio-progress">
+                                    <div class="progress-bar" id="audioProgress"></div>
+                                </div>
+                                <span id="audioTime">00:00 / 00:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Reading Plans Section -->
+                <section id="plans-section" class="section-content">
+                    <h2>Reading Plans</h2>
+                    <div class="reading-plans">
+                        <div class="plan-card">
+                            <h3 class="plan-title">Through the Bible in a Year</h3>
+                            <p class="plan-description">Read through the entire Bible in 365 days with daily readings from both Old and New Testament.</p>
+                            <div class="plan-progress">
+                                <div class="progress-fill" style="width: 45%;"></div>
+                            </div>
+                            <span>45% Complete</span>
+                            <button class="btn mt-2">Continue Reading</button>
+                        </div>
+                        
+                        <div class="plan-card">
+                            <h3 class="plan-title">New Testament in 90 Days</h3>
+                            <p class="plan-description">Focus on the teachings of Jesus and the early church with this 90-day reading plan.</p>
+                            <div class="plan-progress">
+                                <div class="progress-fill" style="width: 20%;"></div>
+                            </div>
+                            <span>20% Complete</span>
+                            <button class="btn mt-2">Continue Reading</button>
+                        </div>
+                        
+                        <div class="plan-card">
+                            <h3 class="plan-title">Psalms and Proverbs</h3>
+                            <p class="plan-description">Meditate on wisdom literature with this 30-day journey through Psalms and Proverbs.</p>
+                            <div class="plan-progress">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                            <span>0% Complete</span>
+                            <button class="btn mt-2">Start Reading</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Search Section -->
+                <section id="search-section" class="section-content">
+                    <h2>Search the Bible</h2>
+                    <div class="search-container">
+                        <form class="search-form" id="searchForm">
+                            <input type="text" class="search-input" id="searchInput" placeholder="Enter keywords or reference (e.g., love, John 3:16)">
+                            <button type="submit" class="search-btn">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div id="searchResults">
+                        <!-- Search results will be displayed here -->
+                    </div>
+                </section>
+                
+                <!-- Notes Section -->
+                <section id="notes-section" class="section-content">
+                    <h2>My Notes & Highlights</h2>
+                    <div class="notes-container">
+                        <div class="note-item">
+                            <div class="note-reference">John 3:16</div>
+                            <div class="note-text">God's love for the world demonstrated through Jesus.</div>
+                        </div>
+                        
+                        <div class="note-item">
+                            <div class="note-reference">Psalm 23:1</div>
+                            <div class="note-text">The Lord as my shepherd - a reminder of God's provision.</div>
+                        </div>
+                        
+                        <div class="note-item">
+                            <div class="note-reference">Philippians 4:13</div>
+                            <div class="note-text">Strength through Christ for all circumstances.</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="container footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">Nigerian Bible App</h3>
+                    <p>Access the Bible in Nigeria's major languages: Hausa, Yoruba, and Igbo. Read, listen, and study God's Word anywhere.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Help</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:contact@nigerianbible.app"><i class="fas fa-envelope"></i> contact@nigerianbible.app</a></li>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Nigerian Bible App. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- JavaScript Files -->
+    <script src="js/bible-data.js"></script>
+    <script src="js/language-switcher.js"></script>
+    <script src="js/bible-reader.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
